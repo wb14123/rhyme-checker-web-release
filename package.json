@@ -1,0 +1,15 @@
+{
+  "name": "rhyme-checker",
+  "type": "module",
+  "version": "0.1.0",
+  "files": [
+    "rhyme_checker_bg.wasm",
+    "rhyme_checker.js",
+    "rhyme_checker.d.ts"
+  ],
+  "main": "rhyme_checker.js",
+  "types": "rhyme_checker.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}

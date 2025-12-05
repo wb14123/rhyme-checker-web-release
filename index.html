@@ -1,0 +1,945 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><title>诗词格律检查工具</title><style>body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #f5f5f5;
+}
+.container {
+    background: white;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+h1 {
+    color: #333;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+.header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+.header-content {
+    flex: 1;
+}
+.header-content h1 {
+    margin-bottom: 8px;
+}
+.description {
+    color: #666;
+    font-size: 0.95em;
+    line-height: 1.5;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+.language-selector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.language-selector label {
+    font-weight: 600;
+    color: #555;
+    margin: 0;
+}
+.language-selector select {
+    width: auto;
+    min-width: 100px;
+    padding: 6px 10px;
+    font-size: 14px;
+}
+.form-section {
+    margin: 20px 0;
+}
+.field-group {
+    margin: 15px 0;
+}
+.field-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #555;
+}
+.help-text {
+    display: block;
+    font-size: 0.9em;
+    color: #888;
+    margin-bottom: 5px;
+}
+input[type="text"],
+input[type="number"],
+select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus {
+    outline: none;
+    border-color: #4CAF50;
+    box-shadow: 0 0 0 2px rgba(76,175,80,0.2);
+}
+input:invalid {
+    border-color: #f44336;
+}
+input.error {
+    border-color: #f44336;
+    background-color: #ffebee;
+}
+.checkbox-group {
+    display: flex;
+    align-items: center;
+}
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+.checkbox-group input[type="checkbox"] {
+    margin-right: 8px;
+    width: auto;
+}
+.vec-container {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 10px;
+    background-color: #fafafa;
+}
+.vec-input {
+    width: 100%;
+    margin-bottom: 10px;
+}
+.vec-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.vec-item {
+    background-color: #4CAF50;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+.vec-item-remove {
+    cursor: pointer;
+    font-weight: bold;
+    padding: 0 5px;
+}
+.button-group {
+    margin: 20px 0;
+    display: flex;
+    gap: 10px;
+}
+button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+button:hover {
+    background-color: #45a049;
+}
+button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+.clear-btn {
+    background-color: #f44336;
+}
+.clear-btn:hover {
+    background-color: #da190b;
+}
+.output-section {
+    margin: 20px 0;
+}
+pre {
+    background-color: transparent;
+    color: #000;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 15px;
+    overflow-x: auto;
+    min-height: 100px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-size: 16px;
+}
+.error {
+    color: #f44336;
+    background-color: #ffebee;
+    border-color: #f44336;
+}
+.success {
+    color: #000;
+    background-color: transparent;
+    border-color: #4CAF50;
+}
+.status {
+    padding: 10px;
+    border-radius: 4px;
+    margin: 10px 0;
+    font-weight: 500;
+}
+.loading {
+    color: #2196F3;
+    background-color: #e3f2fd;
+}
+/* Subcommand styling */
+.subcommand-section {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px solid #e0e0e0;
+}
+.subcommand-section h2 {
+    color: #333;
+    font-size: 1.3em;
+    margin-bottom: 15px;
+}
+.subcommand-section h3 {
+    color: #555;
+    font-size: 1.1em;
+    margin-bottom: 10px;
+    margin-top: 0;
+}
+.subcommand-help {
+    color: #888;
+    font-style: italic;
+    margin-bottom: 15px;
+}
+.subcommand-fields {
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    border: 1px solid #e0e0e0;
+}
+#subcommand-selector {
+    margin-bottom: 15px;
+}
+</style></head><body><div class="container"><div class="header-row"><div class="header-content"><h1>诗词格律检查工具</h1></div><div class="language-selector"><label for="language-selector" data-i18n="language">Language</label><select id="language-selector"><option value="en">English</option><option value="zh">中文</option></select></div></div><form id="cliForm"><div class="form-section"><div class="field-group" data-field-name="dict_type" data-is-positional="false"><label for="dict_type">韵书类型</label><span class="help-text"> (-t, --dict-type)</span><select id="dict_type" name="dict_type"><option value="pingshui">平水韵 (pingshui)</option><option value="cilin" selected>词林正韵 (cilin)</option><option value="xinyun">中华新韵 (xinyun)</option></select></div><div class="field-group checkbox-group" data-field-name="no_color" data-is-positional="false"><label for="no_color"><input type="checkbox" id="no_color" name="no_color">输出不用颜色区分格律和结果</label><span class="help-text"> (--no-color)</span></div></div><div class="form-section subcommand-section"><h2 data-i18n="subcommands">Subcommands</h2><div class="field-group"><label for="subcommand-selector" data-i18n="selectSubcommand">Select Subcommand</label><select id="subcommand-selector" name="subcommand"><option value="" selected data-i18n="selectSubcommandPlaceholder">-- Select a subcommand --</option><option value="query-char-rhyme">查询汉字的韵部信息 (query-char-rhyme)</option><option value="query-ci-pai">查询词牌信息 (query-ci-pai)</option><option value="match-ci-pai">检查格律 (match-ci-pai)</option><option value="search-ci-pai">查找最匹配的词牌格律 (search-ci-pai)</option></select></div><div class="subcommand-fields" id="subcommand-query-char-rhyme" data-subcommand="query-char-rhyme" style="display: none;"><h3>查询汉字的韵部信息 (query-char-rhyme)</h3><div class="field-group" data-field-name="character" data-is-positional="true"><label for="query-char-rhyme-character">要查询的汉字 *</label><textarea id="query-char-rhyme-character" name="query-char-rhyme-character" placeholder="要查询的汉字" required rows="5"></textarea></div><div class="field-group checkbox-group" data-field-name="show_all" data-is-positional="false"><label for="query-char-rhyme-show_all"><input type="checkbox" id="query-char-rhyme-show_all" name="query-char-rhyme-show_all">显示该韵部的所有汉字</label><span class="help-text"> (-s, --show-all)</span></div></div><div class="subcommand-fields" id="subcommand-query-ci-pai" data-subcommand="query-ci-pai" style="display: none;"><h3>查询词牌信息 (query-ci-pai)</h3><div class="field-group" data-field-name="ci_pai" data-is-positional="false"><label for="query-ci-pai-ci_pai">要查询的词牌名 *</label><span class="help-text"> (-c, --ci-pai)</span><input type="text" id="query-ci-pai-ci_pai" name="query-ci-pai-ci_pai" value="" placeholder="要查询的词牌名" required></div><div class="field-group" data-field-name="variant" data-is-positional="false"><label for="query-ci-pai-variant">格律变种，如定格、格一等，可选，如为空则显示此词牌所有格律变种</label><span class="help-text"> (-v, --variant)</span><input type="text" id="query-ci-pai-variant" name="query-ci-pai-variant" value="" placeholder="格律变种，如定格、格一等，可选，如为空则显示此词牌所有格律变种"></div></div><div class="subcommand-fields" id="subcommand-match-ci-pai" data-subcommand="match-ci-pai" style="display: none;"><h3>检查格律 (match-ci-pai)</h3><div class="field-group" data-field-name="ci_pai" data-is-positional="false"><label for="match-ci-pai-ci_pai">词牌名 *</label><span class="help-text"> (-c, --ci-pai)</span><input type="text" id="match-ci-pai-ci_pai" name="match-ci-pai-ci_pai" value="" placeholder="词牌名" required></div><div class="field-group" data-field-name="variant" data-is-positional="false"><label for="match-ci-pai-variant">格律变种，如定格、格一等 *</label><span class="help-text"> (-v, --variant)</span><input type="text" id="match-ci-pai-variant" name="match-ci-pai-variant" value="" placeholder="格律变种，如定格、格一等" required></div><div class="field-group" data-field-name="text" data-is-positional="true"><label for="match-ci-pai-text">text *</label><textarea id="match-ci-pai-text" name="match-ci-pai-text" placeholder="text" required rows="5"></textarea></div></div><div class="subcommand-fields" id="subcommand-search-ci-pai" data-subcommand="search-ci-pai" style="display: none;"><h3>查找最匹配的词牌格律 (search-ci-pai)</h3><div class="field-group" data-field-name="top" data-is-positional="false"><label for="search-ci-pai-top">要显示的最佳匹配结果数量</label><span class="help-text"> (-n, --top)</span><input type="number" id="search-ci-pai-top" name="search-ci-pai-top" value="5"></div><div class="field-group" data-field-name="text" data-is-positional="true"><label for="search-ci-pai-text">text *</label><textarea id="search-ci-pai-text" name="search-ci-pai-text" placeholder="text" required rows="5"></textarea></div></div></div><div class="button-group"><button id="runButton" type="button" data-i18n="run">Run</button><button class="clear-btn" id="clearButton" type="button" data-i18n="reset">Reset</button></div></form><div class="output-section"><label data-i18n="output">Output:</label><pre id="output" data-i18n="noOutputYet">No output yet. Fill in the form and click &quot;Run&quot;.</pre></div><div id="status"></div></div><script>// ============================================================================
+// Internationalization (i18n) Support
+// ============================================================================
+
+const translations = {
+    en: {
+        // Page UI
+        language: 'Language',
+        run: 'Run',
+        reset: 'Reset',
+        output: 'Output:',
+        noOutputYet: 'No output yet. Fill in the form and click "Run".',
+
+        // Subcommands
+        subcommands: 'Subcommands',
+        selectSubcommand: 'Select Subcommand',
+        selectSubcommandPlaceholder: '-- Select a subcommand --',
+        optionsFor: 'Options for',
+
+        // Form fields
+        selectOption: '-- Select an option --',
+        enterValuePlaceholder: 'Enter value and press Enter',
+        requiredField: 'Required field',
+
+        // Status messages
+        loadingWasm: 'Loading WASM module...',
+        wasmLoaded: 'WASM module loaded successfully!',
+        wasmLoadFailed: 'Failed to load WASM module: ',
+        wasmNotReady: 'WASM module not ready yet. Please wait...',
+        running: 'Running function...',
+        success: 'Function executed successfully!',
+        successNoReturn: 'Function executed successfully (no return value)',
+        errorOccurred: 'Error occurred',
+        fixValidationErrors: 'Please fix validation errors',
+        validationError: 'Validation Error:',
+        error: 'Error:',
+
+        // Validation messages
+        fieldRequired: 'Required field is empty',
+        atLeastOneValue: 'At least one value is required',
+
+        // Field help text
+        flagRepeated: 'flag will be repeated N times',
+    },
+    zh: {
+        // Page UI
+        language: '语言',
+        run: '运行',
+        reset: '重置',
+        output: '输出:',
+        noOutputYet: '暂无输出。请填写表单并点击"运行"。',
+
+        // Subcommands
+        subcommands: '子命令',
+        selectSubcommand: '选择子命令',
+        selectSubcommandPlaceholder: '-- 选择一个子命令 --',
+        optionsFor: '选项',
+
+        // Form fields
+        selectOption: '-- 选择一个选项 --',
+        enterValuePlaceholder: '输入值并按回车',
+        requiredField: '必填字段',
+
+        // Status messages
+        loadingWasm: '正在加载 WASM 模块...',
+        wasmLoaded: 'WASM 模块加载成功！',
+        wasmLoadFailed: 'WASM 模块加载失败: ',
+        wasmNotReady: 'WASM 模块尚未准备就绪，请稍候...',
+        running: '正在运行函数...',
+        success: '函数执行成功！',
+        successNoReturn: '函数执行成功（无返回值）',
+        errorOccurred: '发生错误',
+        fixValidationErrors: '请修复验证错误',
+        validationError: '验证错误:',
+        error: '错误:',
+
+        // Validation messages
+        fieldRequired: '必填字段为空',
+        atLeastOneValue: '至少需要一个值',
+
+        // Field help text
+        flagRepeated: '标志将重复 N 次',
+    }
+};
+
+// Get browser language, default to 'en'
+function getBrowserLanguage() {
+    const browserLang = navigator.language || navigator.userLanguage;
+    // Check if it starts with 'zh' (Chinese)
+    if (browserLang.startsWith('zh')) {
+        return 'zh';
+    }
+    // Default to English
+    return 'en';
+}
+
+// Current language (initialized from browser or localStorage)
+let currentLanguage = localStorage.getItem('language') || getBrowserLanguage();
+
+// Get translation for a key
+function t(key) {
+    return translations[currentLanguage]?.[key] || translations.en[key] || key;
+}
+
+// Set language and save to localStorage
+function setLanguage(lang) {
+    if (translations[lang]) {
+        currentLanguage = lang;
+        localStorage.setItem('language', lang);
+        updatePageLanguage();
+    }
+}
+
+// Update all translatable elements on the page
+function updatePageLanguage() {
+    // Update all elements with data-i18n attribute
+    document.querySelectorAll('[data-i18n]').forEach(element => {
+        const key = element.getAttribute('data-i18n');
+        const translation = t(key);
+
+        // Update text content or placeholder based on element type
+        if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+            if (element.hasAttribute('placeholder')) {
+                element.placeholder = translation;
+            }
+        } else if (element.tagName === 'OPTION') {
+            element.textContent = translation;
+        } else {
+            element.textContent = translation;
+        }
+    });
+
+    // Update language selector
+    const langSelector = document.getElementById('language-selector');
+    if (langSelector) {
+        langSelector.value = currentLanguage;
+    }
+}
+
+// Initialize i18n when DOM is ready
+function initI18n() {
+    // Set up language selector
+    const langSelector = document.getElementById('language-selector');
+    if (langSelector) {
+        langSelector.value = currentLanguage;
+        langSelector.addEventListener('change', (e) => {
+            setLanguage(e.target.value);
+        });
+    }
+
+    // Apply initial translations
+    updatePageLanguage();
+}
+
+// Export for use in other modules
+window.i18n = {
+    t,
+    setLanguage,
+    getCurrentLanguage: () => currentLanguage,
+    initI18n,
+    updatePageLanguage
+};
+</script><script>window.CLI_CONFIG = { fields: [{"name":"dict_type","short":"t","long":"dict-type","help":"韵书类型","field_type":{"type":"Enum","options":[{"value":"pingshui","help":"平水韵"},{"value":"cilin","help":"词林正韵"},{"value":"xinyun","help":"中华新韵"}]},"default_value":"cilin","required":false,"is_positional":false},{"name":"no_color","short":null,"long":"no-color","help":"输出不用颜色区分格律和结果","field_type":{"type":"Bool"},"default_value":null,"required":false,"is_positional":false}], subcommands: [{"name":"query-char-rhyme","help":"查询汉字的韵部信息","fields":[{"name":"character","short":null,"long":null,"help":"要查询的汉字","field_type":{"type":"String"},"default_value":null,"required":true,"is_positional":true},{"name":"show_all","short":"s","long":"show-all","help":"显示该韵部的所有汉字","field_type":{"type":"Bool"},"default_value":null,"required":false,"is_positional":false}]},{"name":"query-ci-pai","help":"查询词牌信息","fields":[{"name":"ci_pai","short":"c","long":"ci-pai","help":"要查询的词牌名","field_type":{"type":"String"},"default_value":null,"required":true,"is_positional":false},{"name":"variant","short":"v","long":"variant","help":"格律变种，如定格、格一等，可选，如为空则显示此词牌所有格律变种","field_type":{"type":"String"},"default_value":null,"required":false,"is_positional":false}]},{"name":"match-ci-pai","help":"检查格律","fields":[{"name":"ci_pai","short":"c","long":"ci-pai","help":"词牌名","field_type":{"type":"String"},"default_value":null,"required":true,"is_positional":false},{"name":"variant","short":"v","long":"variant","help":"格律变种，如定格、格一等","field_type":{"type":"String"},"default_value":null,"required":true,"is_positional":false},{"name":"text","short":null,"long":null,"help":"","field_type":{"type":"String"},"default_value":null,"required":true,"is_positional":true}]},{"name":"search-ci-pai","help":"查找最匹配的词牌格律","fields":[{"name":"top","short":"n","long":"top","help":"要显示的最佳匹配结果数量","field_type":{"type":"Integer"},"default_value":"5","required":false,"is_positional":false},{"name":"text","short":null,"long":null,"help":"","field_type":{"type":"String"},"default_value":null,"required":true,"is_positional":true}]}] };</script><script type="module">// ============================================================================
+// WASM Module Initialization
+// ============================================================================
+import init, { run_bind } from './rhyme_checker.js';
+
+let wasmReady = false;
+const FIELDS = window.CLI_CONFIG.fields;
+const SUBCOMMANDS = window.CLI_CONFIG.subcommands || [];
+const form = document.getElementById('cliForm');
+const output = document.getElementById('output');
+const runButton = document.getElementById('runButton');
+const wasmFunction = run_bind;
+let selectedSubcommand = null;
+
+function setStatus(message, type) {
+    const statusDiv = document.getElementById('status');
+    statusDiv.textContent = message;
+    statusDiv.className = message ? `status ${type}` : '';
+    statusDiv.style.display = message ? 'block' : 'none';
+}
+
+async function initWasm() {
+    const t = window.i18n ? window.i18n.t : (key) => key;
+    try {
+        setStatus(t('loadingWasm'), 'loading');
+        await init();
+        wasmReady = true;
+        setStatus(t('wasmLoaded'), 'success');
+        setTimeout(() => setStatus('', ''), 2000);
+    } catch (e) {
+        setStatus(t('wasmLoadFailed') + e, 'error');
+        console.error('Failed to load WASM module:', e);
+    }
+}
+
+// ============================================================================
+// Subcommand Handling
+// ============================================================================
+function initSubcommandSelector() {
+    const selector = document.getElementById('subcommand-selector');
+    if (!selector) return;
+
+    selector.addEventListener('change', e => {
+        const newSubcommand = e.target.value;
+        selectedSubcommand = newSubcommand || null;
+
+        // Hide all subcommand field sections and disable required validation
+        document.querySelectorAll('.subcommand-fields').forEach(section => {
+            section.style.display = 'none';
+            // Disable HTML5 validation on hidden fields
+            section.querySelectorAll('input[required], select[required]').forEach(input => {
+                input.disabled = true;
+            });
+        });
+
+        // Show the selected subcommand's fields and enable validation
+        if (selectedSubcommand) {
+            const section = document.getElementById(`subcommand-${selectedSubcommand}`);
+            if (section) {
+                section.style.display = 'block';
+                // Re-enable HTML5 validation on visible fields
+                section.querySelectorAll('input, select').forEach(input => {
+                    input.disabled = false;
+                });
+            }
+        }
+    });
+
+    // Initialize: disable all subcommand fields initially
+    document.querySelectorAll('.subcommand-fields').forEach(section => {
+        section.querySelectorAll('input, select').forEach(input => {
+            input.disabled = true;
+        });
+    });
+}
+
+// ============================================================================
+// Vec Field Handling (dynamic tag input)
+// ============================================================================
+function initVecFields() {
+    document.querySelectorAll('.vec-input').forEach(input => {
+        const fieldName = input.dataset.fieldName;
+        const itemsContainer = document.getElementById(`${fieldName}-items`);
+
+        input.addEventListener('keydown', e => {
+            if (e.key === 'Enter' && input.value.trim()) {
+                e.preventDefault();
+                addVecItem(itemsContainer, input.value.trim());
+                input.value = '';
+            }
+        });
+    });
+}
+
+function addVecItem(container, value) {
+    const item = document.createElement('div');
+    item.className = 'vec-item';
+    item.textContent = value;
+
+    const removeBtn = document.createElement('span');
+    removeBtn.className = 'vec-item-remove';
+    removeBtn.textContent = '×';
+    removeBtn.onclick = () => item.remove();
+
+    item.appendChild(removeBtn);
+    container.appendChild(item);
+}
+
+function getVecValues(fieldName) {
+    const container = document.getElementById(`${fieldName}-items`);
+    return Array.from(container.children).map(item =>
+        item.textContent.slice(0, -1) // Remove the × character
+    );
+}
+
+// ============================================================================
+// Form Validation (using HTML5 + custom Vec validation)
+// ============================================================================
+function validateForm() {
+    const t = window.i18n ? window.i18n.t : (key) => key;
+    const errors = [];
+
+    // Helper to check if an element is in a visible section
+    const isVisible = (element) => {
+        // Check if element is in a subcommand section
+        const subcommandSection = element.closest('.subcommand-fields');
+        if (subcommandSection) {
+            // Only validate if this subcommand section is visible
+            return subcommandSection.style.display !== 'none';
+        }
+        // Otherwise it's a main field, always validate
+        return true;
+    };
+
+    // Validate main command fields
+    FIELDS.forEach(field => {
+        const element = document.getElementById(field.name);
+        if (!element) return;
+
+        element.classList.remove('error');
+
+        // Check required text/number fields
+        if (field.required && field.field_type.type !== 'Bool' && field.field_type.type !== 'Vec') {
+            if (!element.value.trim()) {
+                const label = field.long || field.name;
+                errors.push(`Field "${label}": ${t('fieldRequired')}`);
+                element.classList.add('error');
+            }
+        }
+
+        // Custom validation for Vec fields (not supported by HTML5)
+        if (field.field_type.type === 'Vec' && field.required) {
+            const values = getVecValues(field.name);
+            if (values.length === 0) {
+                const label = field.long || field.name;
+                errors.push(`Field "${label}": ${t('atLeastOneValue')}`);
+                const container = document.getElementById(`${field.name}-container`);
+                container.classList.add('error');
+            }
+        }
+    });
+
+    // Validate selected subcommand fields (if any)
+    if (selectedSubcommand) {
+        const subcommandConfig = SUBCOMMANDS.find(sc => sc.name === selectedSubcommand);
+        if (subcommandConfig) {
+            subcommandConfig.fields.forEach(field => {
+                const elementId = `${selectedSubcommand}-${field.name}`;
+                const element = document.getElementById(elementId);
+                if (!element) return;
+
+                element.classList.remove('error');
+
+                // Check required text/number fields
+                if (field.required && field.field_type.type !== 'Bool' && field.field_type.type !== 'Vec') {
+                    if (!element.value.trim()) {
+                        const label = field.long || field.name;
+                        errors.push(`Field "${label}": ${t('fieldRequired')}`);
+                        element.classList.add('error');
+                    }
+                }
+
+                // Custom validation for Vec fields in subcommands
+                if (field.field_type.type === 'Vec' && field.required) {
+                    const values = getVecValues(elementId);
+                    if (values.length === 0) {
+                        const label = field.long || field.name;
+                        errors.push(`Field "${label}": ${t('atLeastOneValue')}`);
+                        const container = document.getElementById(`${elementId}-container`);
+                        container.classList.add('error');
+                    }
+                }
+            });
+        }
+    }
+
+    return errors;
+}
+
+// ============================================================================
+// CLI Argument Generation
+// ============================================================================
+function formToCliArgs() {
+    const args = [];
+    const positionalArgs = [];
+
+    // Process main command fields
+    FIELDS.forEach(field => {
+        const element = document.getElementById(field.name);
+        if (!element) return;
+
+        if (field.is_positional) {
+            // Store positional args for later (they go before subcommand)
+            const value = element.value.trim();
+            if (value) positionalArgs.push(value);
+        } else {
+            // Regular flag-based arguments
+            const flag = field.long ? `--${field.long}` : `-${field.short}`;
+            const fieldType = field.field_type.type;
+
+            switch (fieldType) {
+                case 'Bool':
+                    if (element.checked) args.push(flag);
+                    break;
+
+                case 'Counter':
+                    const count = parseInt(element.value) || 0;
+                    for (let i = 0; i < count; i++) {
+                        args.push(flag);
+                    }
+                    break;
+
+                case 'Vec':
+                    getVecValues(field.name).forEach(value => {
+                        args.push(flag, value);
+                    });
+                    break;
+
+                default: // String, Integer, Enum
+                    const value = element.value.trim();
+                    if (value) args.push(flag, value);
+            }
+        }
+    });
+
+    // Add positional args before subcommand
+    args.push(...positionalArgs);
+
+    // Handle subcommand if one is selected
+    if (selectedSubcommand) {
+        args.push(selectedSubcommand);
+
+        // Find the subcommand config
+        const subcommandConfig = SUBCOMMANDS.find(sc => sc.name === selectedSubcommand);
+        if (subcommandConfig) {
+            const subPositionalArgs = [];
+
+            subcommandConfig.fields.forEach(field => {
+                const elementId = `${selectedSubcommand}-${field.name}`;
+                const element = document.getElementById(elementId);
+                if (!element) return;
+
+                if (field.is_positional) {
+                    // Positional args for subcommand
+                    const value = element.value.trim();
+                    if (value) subPositionalArgs.push(value);
+                } else {
+                    // Regular flag-based arguments for subcommand
+                    const flag = field.long ? `--${field.long}` : `-${field.short}`;
+                    const fieldType = field.field_type.type;
+
+                    switch (fieldType) {
+                        case 'Bool':
+                            if (element.checked) args.push(flag);
+                            break;
+
+                        case 'Counter':
+                            const count = parseInt(element.value) || 0;
+                            for (let i = 0; i < count; i++) {
+                                args.push(flag);
+                            }
+                            break;
+
+                        case 'Vec':
+                            getVecValues(elementId).forEach(value => {
+                                args.push(flag, value);
+                            });
+                            break;
+
+                        default: // String, Integer, Enum
+                            const value = element.value.trim();
+                            if (value) args.push(flag, value);
+                    }
+                }
+            });
+
+            // Add subcommand positional args at the end
+            args.push(...subPositionalArgs);
+        }
+    }
+
+    return args;
+}
+
+// ============================================================================
+// ANSI Color Code Parsing
+// ============================================================================
+function parseAnsiColors(text) {
+    // Map ANSI color codes to CSS colors
+    const colorMap = {
+        // Standard colors (30-37)
+        '30': '#000000',  // Black
+        '31': '#cd3131',  // Red
+        '32': '#0dbc79',  // Green
+        '33': '#e5e510',  // Yellow
+        '34': '#2472c8',  // Blue
+        '35': '#bc3fbc',  // Magenta
+        '36': '#11a8cd',  // Cyan
+        '37': '#e5e5e5',  // White
+        // Bright colors (90-97)
+        '90': '#666666',  // Bright Black (Gray)
+        '91': '#f14c4c',  // Bright Red
+        '92': '#23d18b',  // Bright Green
+        '93': '#f5f543',  // Bright Yellow
+        '94': '#3b8eea',  // Bright Blue
+        '95': '#d670d6',  // Bright Magenta
+        '96': '#29b8db',  // Bright Cyan
+        '97': '#ffffff',  // Bright White
+    };
+
+    const bgColorMap = {
+        // Background colors (40-47)
+        '40': '#000000',  // Black
+        '41': '#cd3131',  // Red
+        '42': '#0dbc79',  // Green
+        '43': '#e5e510',  // Yellow
+        '44': '#2472c8',  // Blue
+        '45': '#bc3fbc',  // Magenta
+        '46': '#11a8cd',  // Cyan
+        '47': '#e5e5e5',  // White
+        // Bright background colors (100-107)
+        '100': '#666666',  // Bright Black
+        '101': '#f14c4c',  // Bright Red
+        '102': '#23d18b',  // Bright Green
+        '103': '#f5f543',  // Bright Yellow
+        '104': '#3b8eea',  // Bright Blue
+        '105': '#d670d6',  // Bright Magenta
+        '106': '#29b8db',  // Bright Cyan
+        '107': '#ffffff',  // Bright White
+    };
+
+    // Handle both standard ANSI format (\x1b[XXm or \u001b[XXm) and simplified format ([XXm)
+    // Match patterns like: \x1b[37m, \u001b[37m, or [37m
+    const ansiRegex = /(?:\x1b|\u001b)?\[([0-9;]+)m/g;
+
+    let currentColor = null;
+    let currentBgColor = null;
+    let isBold = false;
+    let isItalic = false;
+    let isUnderline = false;
+
+    let result = '';
+    let lastIndex = 0;
+    let match;
+
+    while ((match = ansiRegex.exec(text)) !== null) {
+        // Add text before this code
+        const textBefore = text.substring(lastIndex, match.index);
+        if (textBefore) {
+            if (currentColor || currentBgColor || isBold || isItalic || isUnderline) {
+                const styles = [];
+                if (currentColor) styles.push(`color: ${currentColor}`);
+                if (currentBgColor) styles.push(`background-color: ${currentBgColor}`);
+                if (isBold) styles.push('font-weight: bold');
+                if (isItalic) styles.push('font-style: italic');
+                if (isUnderline) styles.push('text-decoration: underline');
+
+                result += `<span style="${styles.join('; ')}">${escapeHtml(textBefore)}</span>`;
+            } else {
+                result += escapeHtml(textBefore);
+            }
+        }
+
+        // Parse the color code
+        const codes = match[1].split(';');
+        for (const code of codes) {
+            if (code === '0') {
+                // Reset all
+                currentColor = null;
+                currentBgColor = null;
+                isBold = false;
+                isItalic = false;
+                isUnderline = false;
+            } else if (code === '1') {
+                isBold = true;
+            } else if (code === '3') {
+                isItalic = true;
+            } else if (code === '4') {
+                isUnderline = true;
+            } else if (code === '22') {
+                isBold = false;
+            } else if (code === '23') {
+                isItalic = false;
+            } else if (code === '24') {
+                isUnderline = false;
+            } else if (colorMap[code]) {
+                currentColor = colorMap[code];
+            } else if (bgColorMap[code]) {
+                currentBgColor = bgColorMap[code];
+            }
+        }
+
+        lastIndex = ansiRegex.lastIndex;
+    }
+
+    // Add remaining text
+    const remainingText = text.substring(lastIndex);
+    if (remainingText) {
+        if (currentColor || currentBgColor || isBold || isItalic || isUnderline) {
+            const styles = [];
+            if (currentColor) styles.push(`color: ${currentColor}`);
+            if (currentBgColor) styles.push(`background-color: ${currentBgColor}`);
+            if (isBold) styles.push('font-weight: bold');
+            if (isItalic) styles.push('font-style: italic');
+            if (isUnderline) styles.push('text-decoration: underline');
+
+            result += `<span style="${styles.join('; ')}">${escapeHtml(remainingText)}</span>`;
+        } else {
+            result += escapeHtml(remainingText);
+        }
+    }
+
+    return result || escapeHtml(text);
+}
+
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+// ============================================================================
+// Main Function Execution
+// ============================================================================
+function runFunction() {
+    const t = window.i18n ? window.i18n.t : (key) => key;
+
+    if (!wasmReady) {
+        setStatus(t('wasmNotReady'), 'error');
+        return;
+    }
+
+    // Clear previous error styling
+    form.querySelectorAll('.error').forEach(el => el.classList.remove('error'));
+
+    // Validate form
+    const validationErrors = validateForm();
+    if (validationErrors.length > 0) {
+        output.className = 'error';
+        output.textContent = t('validationError') + '\n' + validationErrors.join('\n');
+        setStatus(t('fixValidationErrors'), 'error');
+        output.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        return;
+    }
+
+    // Build CLI arguments and execute
+    try {
+        const args = formToCliArgs();
+        console.log('CLI args:', args);
+
+        runButton.disabled = true;
+        setStatus(t('running'), 'loading');
+
+        const result = wasmFunction(args);
+
+        output.className = 'success';
+
+        // Parse ANSI color codes and display with proper formatting
+        if (result !== undefined && result !== null) {
+            const resultText = typeof result === 'string' ? result : JSON.stringify(result, null, 2);
+            output.innerHTML = parseAnsiColors(resultText);
+        } else {
+            output.textContent = t('successNoReturn');
+        }
+
+        setStatus(t('success'), 'success');
+        setTimeout(() => setStatus('', ''), 2000);
+        output.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+    } catch (e) {
+        output.className = 'error';
+        output.textContent = t('error') + '\n' + e;
+        setStatus(t('errorOccurred'), 'error');
+        output.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } finally {
+        runButton.disabled = false;
+    }
+}
+
+// ============================================================================
+// Form Reset (using native HTML5 form.reset() + custom Vec cleanup)
+// ============================================================================
+function clearForm() {
+    const t = window.i18n ? window.i18n.t : (key) => key;
+
+    form.reset();
+
+    // Clear Vec field items (not handled by form.reset())
+    document.querySelectorAll('.vec-items').forEach(container => {
+        container.innerHTML = '';
+    });
+
+    // Reset subcommand selection
+    selectedSubcommand = null;
+    const selector = document.getElementById('subcommand-selector');
+    if (selector) {
+        selector.value = '';
+        // Hide all subcommand field sections and disable validation
+        document.querySelectorAll('.subcommand-fields').forEach(section => {
+            section.style.display = 'none';
+            section.querySelectorAll('input, select').forEach(input => {
+                input.disabled = true;
+            });
+        });
+    }
+
+    // Reset output
+    output.textContent = t('noOutputYet');
+    output.className = '';
+    setStatus('', '');
+
+    // Clear error styling
+    form.querySelectorAll('.error').forEach(el => el.classList.remove('error'));
+}
+
+// ============================================================================
+// Initialization
+// ============================================================================
+runButton.addEventListener('click', runFunction);
+document.getElementById('clearButton').addEventListener('click', clearForm);
+
+// Initialize i18n first
+if (window.i18n) {
+    window.i18n.initI18n();
+}
+
+initWasm();
+initVecFields();
+initSubcommandSelector();
+</script></body></html>
