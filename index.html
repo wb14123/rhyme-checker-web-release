@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><title>诗词格律检查工具</title><style>body {
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>诗词格律检查工具</title><style>body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     max-width: 1000px;
     margin: 0 auto;
@@ -71,17 +71,24 @@ h1 {
 }
 input[type="text"],
 input[type="number"],
-select {
+select,
+textarea {
     width: 100%;
     padding: 8px 12px;
     border: 1px solid #ddd;
     border-radius: 4px;
     font-size: 14px;
     box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+textarea {
+    resize: vertical;
+    min-height: 80px;
 }
 input[type="text"]:focus,
 input[type="number"]:focus,
-select:focus {
+select:focus,
+textarea:focus {
     outline: none;
     border-color: #4CAF50;
     box-shadow: 0 0 0 2px rgba(76,175,80,0.2);
@@ -230,6 +237,87 @@ pre {
 }
 #subcommand-selector {
     margin-bottom: 15px;
+}
+/* Responsive styles for mobile devices */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+        font-size: 16px; /* Prevent zoom on iOS */
+    }
+    .container {
+        padding: 15px;
+        border-radius: 4px;
+    }
+    h1 {
+        font-size: 1.5em;
+    }
+    .header-row {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .language-selector {
+        width: 100%;
+        justify-content: flex-start;
+    }
+    .language-selector select {
+        flex: 1;
+        max-width: 200px;
+    }
+    .button-group {
+        flex-direction: column;
+        gap: 10px;
+    }
+    button {
+        width: 100%;
+        padding: 14px 20px;
+        font-size: 16px; /* Prevent zoom on iOS */
+    }
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+        font-size: 16px; /* Prevent zoom on iOS */
+        padding: 10px 12px;
+    }
+    .field-group label {
+        font-size: 16px;
+    }
+    pre {
+        font-size: 14px;
+        padding: 10px;
+    }
+    .subcommand-fields {
+        padding: 15px;
+    }
+    .vec-items {
+        gap: 6px;
+    }
+    .vec-item {
+        font-size: 14px;
+    }
+}
+/* Extra small devices */
+@media (max-width: 480px) {
+    body {
+        padding: 5px;
+    }
+    .container {
+        padding: 10px;
+    }
+    h1 {
+        font-size: 1.3em;
+    }
+    .field-group {
+        margin: 12px 0;
+    }
+    .help-text {
+        font-size: 0.85em;
+    }
+    pre {
+        font-size: 13px;
+        padding: 8px;
+        min-height: 80px;
+    }
 }
 </style></head><body><div class="container"><div class="header-row"><div class="header-content"><h1>诗词格律检查工具</h1></div><div class="language-selector"><label for="language-selector" data-i18n="language">Language</label><select id="language-selector"><option value="en">English</option><option value="zh">中文</option></select></div></div><form id="cliForm"><div class="form-section"><div class="field-group" data-field-name="dict_type" data-is-positional="false"><label for="dict_type">韵书类型</label><span class="help-text"> (-t, --dict-type)</span><select id="dict_type" name="dict_type"><option value="pingshui">平水韵 (pingshui)</option><option value="cilin" selected>词林正韵 (cilin)</option><option value="xinyun">中华新韵 (xinyun)</option></select></div><div class="field-group checkbox-group" data-field-name="no_color" data-is-positional="false"><label for="no_color"><input type="checkbox" id="no_color" name="no_color">输出不用颜色区分格律和结果</label><span class="help-text"> (--no-color)</span></div></div><div class="form-section subcommand-section"><h2 data-i18n="subcommands">Subcommands</h2><div class="field-group"><label for="subcommand-selector" data-i18n="selectSubcommand">Select Subcommand</label><select id="subcommand-selector" name="subcommand"><option value="" selected data-i18n="selectSubcommandPlaceholder">-- Select a subcommand --</option><option value="query-char-rhyme">查询汉字的韵部信息 (query-char-rhyme)</option><option value="query-ci-pai">查询词牌信息 (query-ci-pai)</option><option value="match-ci-pai">检查格律 (match-ci-pai)</option><option value="search-ci-pai">查找最匹配的词牌格律 (search-ci-pai)</option></select></div><div class="subcommand-fields" id="subcommand-query-char-rhyme" data-subcommand="query-char-rhyme" style="display: none;"><h3>查询汉字的韵部信息 (query-char-rhyme)</h3><div class="field-group" data-field-name="character" data-is-positional="true"><label for="query-char-rhyme-character">要查询的汉字 *</label><textarea id="query-char-rhyme-character" name="query-char-rhyme-character" placeholder="要查询的汉字" required rows="5"></textarea></div><div class="field-group checkbox-group" data-field-name="show_all" data-is-positional="false"><label for="query-char-rhyme-show_all"><input type="checkbox" id="query-char-rhyme-show_all" name="query-char-rhyme-show_all">显示该韵部的所有汉字</label><span class="help-text"> (-s, --show-all)</span></div></div><div class="subcommand-fields" id="subcommand-query-ci-pai" data-subcommand="query-ci-pai" style="display: none;"><h3>查询词牌信息 (query-ci-pai)</h3><div class="field-group" data-field-name="ci_pai" data-is-positional="false"><label for="query-ci-pai-ci_pai">要查询的词牌名 *</label><span class="help-text"> (-c, --ci-pai)</span><input type="text" id="query-ci-pai-ci_pai" name="query-ci-pai-ci_pai" value="" placeholder="要查询的词牌名" required></div><div class="field-group" data-field-name="variant" data-is-positional="false"><label for="query-ci-pai-variant">格律变种，如定格、格一等，可选，如为空则显示此词牌所有格律变种</label><span class="help-text"> (-v, --variant)</span><input type="text" id="query-ci-pai-variant" name="query-ci-pai-variant" value="" placeholder="格律变种，如定格、格一等，可选，如为空则显示此词牌所有格律变种"></div></div><div class="subcommand-fields" id="subcommand-match-ci-pai" data-subcommand="match-ci-pai" style="display: none;"><h3>检查格律 (match-ci-pai)</h3><div class="field-group" data-field-name="ci_pai" data-is-positional="false"><label for="match-ci-pai-ci_pai">词牌名 *</label><span class="help-text"> (-c, --ci-pai)</span><input type="text" id="match-ci-pai-ci_pai" name="match-ci-pai-ci_pai" value="" placeholder="词牌名" required></div><div class="field-group" data-field-name="variant" data-is-positional="false"><label for="match-ci-pai-variant">格律变种，如定格、格一等 *</label><span class="help-text"> (-v, --variant)</span><input type="text" id="match-ci-pai-variant" name="match-ci-pai-variant" value="" placeholder="格律变种，如定格、格一等" required></div><div class="field-group" data-field-name="text" data-is-positional="true"><label for="match-ci-pai-text">text *</label><textarea id="match-ci-pai-text" name="match-ci-pai-text" placeholder="text" required rows="5"></textarea></div></div><div class="subcommand-fields" id="subcommand-search-ci-pai" data-subcommand="search-ci-pai" style="display: none;"><h3>查找最匹配的词牌格律 (search-ci-pai)</h3><div class="field-group" data-field-name="top" data-is-positional="false"><label for="search-ci-pai-top">要显示的最佳匹配结果数量</label><span class="help-text"> (-n, --top)</span><input type="number" id="search-ci-pai-top" name="search-ci-pai-top" value="5"></div><div class="field-group" data-field-name="text" data-is-positional="true"><label for="search-ci-pai-text">text *</label><textarea id="search-ci-pai-text" name="search-ci-pai-text" placeholder="text" required rows="5"></textarea></div></div></div><div class="button-group"><button id="runButton" type="button" data-i18n="run">Run</button><button class="clear-btn" id="clearButton" type="button" data-i18n="reset">Reset</button></div></form><div class="output-section"><label data-i18n="output">Output:</label><pre id="output" data-i18n="noOutputYet">No output yet. Fill in the form and click &quot;Run&quot;.</pre></div><div id="status"></div></div><script>// ============================================================================
 // Internationalization (i18n) Support
